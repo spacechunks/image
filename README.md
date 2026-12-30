@@ -11,13 +11,20 @@ to the following spec:
   into a container. This is useful for kubernetes workloads that do not have access to the oci image manifest.
     - `mediaType: application/vnd.chunks.cloud.image.config.v1+json`
     - attributes of config:
-        - `platform: string`: (REQUIRED)
-            - example: `velocity|paper|my_custom_server|unspecified...`
-        - `cmd: string[]`: instructions on how to run the software platform found in the root (REQUIRED)
-        - `version: string`: the version of the software platform found in the root (OPTIONAL)
-        - `created: string`: RFC 3339 formatted date when the image has been created (OPTIONAL)
-        - `createdBy: string`: The tool that created the image (OPTIONAL)
-        - `labels: object`: Arbitrary metadata (OPTIONAL)
+        - `platform: string` _(REQUIRED)_
+          - Specifies the type of software platform found in the root. values put here should be in snake_case.
+            If the platform is unknown use `unspecified`.
+              - example: `velocity|paper|my_custom_server|unspecified...`
+        - `cmd: string[]` _(REQUIRED)_
+          - Instructions on how to run the software platform found in the root
+        - `version: string` _(OPTIONAL)_
+          - The version of the software platform found in the root
+        - `created: string` _(OPTIONAL)_
+          - RFC 3339 formatted date when the image has been created
+        - `createdBy: string` _(OPTIONAL)_
+          - The tool that created the image
+        - `labels: object` _(OPTIONAL)_
+          - Arbitrary metadata
 - Manifest config is the same as the layer config.
 
 # Usage

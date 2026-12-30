@@ -11,10 +11,22 @@ const (
 )
 
 type Config struct {
-	Platform  string         `json:"platform"`
-	CMD       []string       `json:"cmd"`
-	Version   string         `json:"version"`
-	Created   string         `json:"created"`
-	CreatedBy string         `json:"createdBy"`
-	Labels    map[string]any `json:"labels"`
+	// Platform specifies the type of software platform found in the root.
+	// Values put here should be in snake_case. This property is required.
+	Platform string `json:"platform"`
+
+	// CMD contains instructions on how to run the software platform found in the root. This property is required.
+	CMD []string `json:"cmd"`
+
+	// Version of the software platform found in the root.
+	Version string `json:"version,omitempty"`
+
+	// Created is the RFC 3339 formatted date when the image was created.
+	Created string `json:"created,omitempty"`
+
+	// CreatedBy specifies the tool that was used to generate this image.
+	CreatedBy string `json:"createdBy,omitempty"`
+
+	// Labels contain arbitrary metadata.
+	Labels map[string]any `json:"labels,omitempty"`
 }
