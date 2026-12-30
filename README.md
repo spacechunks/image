@@ -71,4 +71,5 @@ Have the following tools installed
 
 ## Run tests
 
-Run `make test`
+Run `make test`. Note on the tests: The `expected.tar.gz` file is hand-crafted. There is currently no automated approach 
+on generating a correct OCI artifact. It's a bit shitty, but well it is how it is.

@@ -1,3 +1,4 @@
 dir-oci-layout/
 .idea/
 *.tar.zst
+!expected.tar.zst
