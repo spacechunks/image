@@ -200,6 +200,9 @@ func writeZstdTarLayer(w io.Writer, dir string, mediaType string) (ocispec.Descr
 		MediaType: mediaType,
 		Digest:    compressedDigester.Digest(),
 		Size:      counter.n,
+		Annotations: map[string]string{
+			ocispec.AnnotationTitle: "root.tar.zst",
+		},
 	}, nil
 }
 
